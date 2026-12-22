@@ -102,7 +102,9 @@ def update_doc(doctype: str, name: str, values: dict | str):
 		owner = frappe.db.get_value("PWA Notification", name, "to_user")
 		if owner != frappe.session.user:
 			frappe.throw(_("Not permitted"), frappe.PermissionError)
-		frappe.db.set_value("PWA Notification", name, "read", cint(payload.get("read")), update_modified=False)
+		frappe.db.set_value(
+			"PWA Notification", name, "read", cint(payload.get("read")), update_modified=False
+		)
 		return documents.get_doc(doctype, name, HRMS_DOCTYPES)
 	return documents.update_doc(doctype, name, values, HRMS_DOCTYPES)
 
@@ -165,7 +167,10 @@ def get_user_profile():
 	"""Display fields for the logged-in User. Password and API secrets are not included."""
 	require_access_user()
 	fieldnames = [fieldname for section in _USER_SECTIONS for fieldname in section["fields"]]
-	row = frappe.db.get_value("User", frappe.session.user, ["name", "user_image", *fieldnames], as_dict=True) or {}
+	row = (
+		frappe.db.get_value("User", frappe.session.user, ["name", "user_image", *fieldnames], as_dict=True)
+		or {}
+	)
 	meta = frappe.get_meta("User")
 	sections = []
 	for section in _USER_SECTIONS:
@@ -481,12 +486,15 @@ def get_employee_profile():
 	doc = frappe.get_doc("Employee", info.name)
 	meta = frappe.get_meta("Employee")
 	reports_to = get_reports_to_employee_name(doc.reports_to) if doc.reports_to else None
-	user = frappe.db.get_value(
-		"User",
-		frappe.session.user,
-		["full_name", "first_name", "user_image"],
-		as_dict=True,
-	) or {}
+	user = (
+		frappe.db.get_value(
+			"User",
+			frappe.session.user,
+			["full_name", "first_name", "user_image"],
+			as_dict=True,
+		)
+		or {}
+	)
 
 	sections = []
 	for section in _PROFILE_SECTIONS:
@@ -508,7 +516,9 @@ def get_employee_profile():
 					"value": value,
 				}
 			)
-		sections.append({"key": section["key"], "title": section["title"], "icon": section["icon"], "fields": rows})
+		sections.append(
+			{"key": section["key"], "title": section["title"], "icon": section["icon"], "fields": rows}
+		)
 
 	return {
 		"name": doc.name,
@@ -722,7 +732,12 @@ def get_advances(expense_claim: str | dict, advance_id: str | None = None):
 
 
 @frappe.whitelist()
-def get_exchange_rate(from_currency: str, to_currency: str, transaction_date: str | None = None, args=None):
+def get_exchange_rate(
+	from_currency: str,
+	to_currency: str,
+	transaction_date: str | None = None,
+	args: dict | None = None,
+):
 	require_any_module("expense_claim", "salary_slip", "employee_advance")
 	from erpnext.setup.utils import get_exchange_rate as _fn
 
@@ -780,8 +795,9 @@ def mark_all_notifications_as_read():
 @frappe.whitelist()
 def get_doctype_fields(doctype: str):
 	_hrms(doctype)
-	from sales_mobile.access import configured_fieldnames
 	from hrms.api import get_doctype_fields as _fn
+
+	from sales_mobile.access import configured_fieldnames
 
 	fields = _fn(doctype)
 	allowed = set(configured_fieldnames(doctype, "Detail"))
@@ -876,7 +892,7 @@ def get_value(
 	return _fn(doctype, fieldname, filters, as_dict=as_dict)
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
 def get_user_pass_login_disabled():
 	from hrms.api.system_settings import get_user_pass_login_disabled as _fn
 
@@ -891,7 +907,7 @@ def update_password(new_password: str, old_password: str, logout_all_sessions: i
 	return _fn(new_password, logout_all_sessions=logout_all_sessions, old_password=old_password)
 
 
-@frappe.whitelist(allow_guest=True, methods=["POST"])
+@frappe.whitelist(allow_guest=True, methods=["POST"])  # nosemgrep: guest-whitelisted-method
 def reset_password(user: str):
 	from frappe.core.doctype.user.user import reset_password as _fn
 

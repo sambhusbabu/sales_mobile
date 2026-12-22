@@ -131,7 +131,17 @@ def _from_docinfo(doctype: str, name: str) -> dict:
 		"CRM Task",
 		doctype,
 		name,
-		["name", "title", "description", "status", "priority", "due_date", "assigned_to", "owner", "creation"],
+		[
+			"name",
+			"title",
+			"description",
+			"status",
+			"priority",
+			"due_date",
+			"assigned_to",
+			"owner",
+			"creation",
+		],
 	)
 	for note in notes:
 		activities.append(

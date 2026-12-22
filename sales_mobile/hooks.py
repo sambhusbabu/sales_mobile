@@ -1,7 +1,7 @@
 app_name = "sales_mobile"
 app_title = "Sales Mobile"
 app_publisher = "Sambhu S Babu"
-app_description = "Mobile App for Frppe CRM and HRMS "
+app_description = "Mobile app backend for Frappe CRM and HRMS"
 app_email = "info@sambhusbabu.com"
 app_license = "mit"
 
@@ -10,16 +10,15 @@ app_license = "mit"
 
 required_apps = ["crm", "hrms"]
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "sales_mobile",
-# 		"logo": "/assets/sales_mobile/logo.png",
-# 		"title": "Sales Mobile",
-# 		"route": "/sales_mobile",
-# 		"has_permission": "sales_mobile.api.permission.has_app_permission",
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "sales_mobile",
+		"logo": "/assets/sales_mobile/logo.svg",
+		"title": "Sales Mobile",
+		"route": "/app/sales-mobile",
+		"has_permission": "sales_mobile.api.has_app_permission",
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -278,4 +277,3 @@ required_apps = ["crm", "hrms"]
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

@@ -1,0 +1,72 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"sm_hdr\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h5\\\"><b>SALES MOBILE</b></span>\",\"col\":12}},{\"id\":\"sm_short\",\"type\":\"paragraph\",\"data\":{\"text\":\"Settings and devices for the Sales Mobile app. The app talks only to this app; CRM and HRMS stay unchanged.\",\"col\":12}},{\"id\":\"sm_spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sm_setup\",\"type\":\"paragraph\",\"data\":{\"text\":\"<b>SETUP</b>\",\"col\":12}},{\"id\":\"sm_settings\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Mobile Settings\",\"col\":3}},{\"id\":\"sm_devices\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Mobile Devices\",\"col\":3}},{\"id\":\"sm_spacer2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sm_ref\",\"type\":\"paragraph\",\"data\":{\"text\":\"<b>REFERENCE</b>\",\"col\":12}},{\"id\":\"sm_lead\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leads\",\"col\":3}},{\"id\":\"sm_deal\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Deals\",\"col\":3}},{\"id\":\"sm_contact\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Contacts\",\"col\":3}},{\"id\":\"sm_org\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Organizations\",\"col\":3}}]",
+ "creation": "2026-12-22 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "smartphone",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Sales Mobile",
+ "links": [],
+ "modified": "2026-12-22 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Mobile",
+ "name": "Sales Mobile",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 50.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Sales Mobile Settings",
+   "link_to": "Sales Mobile Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Mobile Devices",
+   "link_to": "Sales Mobile Device",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Leads",
+   "link_to": "CRM Lead",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Deals",
+   "link_to": "CRM Deal",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Contacts",
+   "link_to": "Contact",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Organizations",
+   "link_to": "CRM Organization",
+   "type": "DocType"
+  }
+ ],
+ "title": "Sales Mobile"
+}

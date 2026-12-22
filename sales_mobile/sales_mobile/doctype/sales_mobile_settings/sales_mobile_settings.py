@@ -17,7 +17,9 @@ class SalesMobileSettings(Document):
 		seen = set()
 		for row in self.tabs or []:
 			if row.module not in MODULES:
-				frappe.throw(_("Row {0}: module {1} is not a Sales Mobile module").format(row.idx, row.module))
+				frappe.throw(
+					_("Row {0}: module {1} is not a Sales Mobile module").format(row.idx, row.module)
+				)
 			if row.tab_key in seen:
 				frappe.throw(_("Tab key {0} is used more than once").format(row.tab_key))
 			seen.add(row.tab_key)

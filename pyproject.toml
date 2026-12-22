@@ -3,8 +3,8 @@ name = "sales_mobile"
 authors = [
     { name = "Sambhu S Babu", email = "info@sambhusbabu.com"}
 ]
-description = "Mobile App for Frppe CRM and HRMS "
-requires-python = ">=3.14"
+description = "Mobile app backend for Frappe CRM and HRMS"
+requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [

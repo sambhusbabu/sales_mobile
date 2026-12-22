@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sales Mobile">
+  <rect x="18" y="4" width="28" height="56" rx="7" fill="none" stroke="#0f0f0f" stroke-width="4"/>
+  <path d="M26 12h12" stroke="#0f0f0f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 40l6-8 5 5 5-11" fill="none" stroke="#0d8ef8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="52" r="2.5" fill="#0f0f0f"/>
+</svg>

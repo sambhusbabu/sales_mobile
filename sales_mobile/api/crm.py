@@ -148,9 +148,7 @@ def get_dashboard(from_date: str | None = None, to_date: str | None = None, user
 
 
 @frappe.whitelist()
-def get_home_charts(
-	from_date: str | None = None, to_date: str | None = None, user: str | None = None
-):
+def get_home_charts(from_date: str | None = None, to_date: str | None = None, user: str | None = None):
 	"""Every CRM dashboard chart, including series and points, without grid spacers."""
 	charts = []
 	for item in get_dashboard(from_date, to_date, user) or []:
@@ -250,7 +248,9 @@ def set_note_pinned(name: str, pinned: bool):
 
 
 @frappe.whitelist(methods=["POST"])
-def add_comment(reference_doctype: str, reference_name: str, content: str, attachments: list | str | None = None):
+def add_comment(
+	reference_doctype: str, reference_name: str, content: str, attachments: list | str | None = None
+):
 	_crm(reference_doctype)
 	if isinstance(attachments, str):
 		attachments = frappe.parse_json(attachments)

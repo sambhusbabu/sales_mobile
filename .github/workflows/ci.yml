@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request: {}
+  push:
+    branches: [version-16]
+  schedule:
+    - cron: "0 0 * * *"
+
+concurrency:
+  group: sales-mobile-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Server Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: --health-cmd="mariadb-admin ping" --health-interval=5s --health-timeout=2s --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check for merge conflicts
+        run: |
+          python -m compileall -f sales_mobile
+          if grep -rl --exclude-dir=node_modules "^<<<<<<< " .; then
+            echo "Found merge conflicts"; exit 1
+          fi
+
+      - name: Install bench and apps
+        run: bash .github/helper/install.sh
+        env:
+          FRAPPE_BRANCH: version-16
+
+      - name: Run tests
+        run: |
+          cd ~/frappe-bench
+          bench --site test_site set-config allow_tests true
+          bench --site test_site run-tests --app sales_mobile

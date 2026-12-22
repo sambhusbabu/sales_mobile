@@ -22,21 +22,33 @@ from sales_mobile.access import (
 from sales_mobile.registry import DOCTYPES
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
 def ping():
 	"""Guest check used by the app before it stores a site address. No login."""
 	return {"ok": 1, "app": "sales_mobile"}
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
+def has_app_permission() -> bool:
+	"""Show the Sales Mobile card on the apps screen only to users allowed to use it."""
+	from sales_mobile.access import get_settings
+
+	if frappe.session.user == "Guest":
+		return False
+
+	roles = set(frappe.get_roles())
+	if "System Manager" in roles or "Administrator" in roles:
+		return True
+
+	allowed = {row.role for row in (get_settings().allowed_roles or []) if row.role}
+	return not allowed or not roles.isdisjoint(allowed)
+
+
+@frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
 def get_login_branding():
 	"""Login screen copy. No session. Does not call require_access."""
-	row = frappe.db.get_value(
-		"Sales Mobile Settings",
-		"Sales Mobile Settings",
-		["app_name", "login_text", "login_subtitle", "login_icon", "login_image"],
-		as_dict=True,
-	) or {}
+	# Reads the Singles table directly: no session, and no Settings permission needed.
+	row = frappe.db.get_singles_dict("Sales Mobile Settings") or {}
 
 	def clean(value):
 		text = (value or "").strip()
@@ -90,11 +102,14 @@ def register_device(expo_push_token: str, platform: str, app_version: str | None
 		"last_seen": now_datetime(),
 	}
 	if name:
-		frappe.db.set_value("Sales Mobile Device", name, values)
-		return {"name": name}
+		doc = frappe.get_doc("Sales Mobile Device", name)
+		doc.check_permission("write")
+		doc.update(values)
+		doc.save()
+		return {"name": doc.name}
 
 	doc = frappe.get_doc({"doctype": "Sales Mobile Device", "expo_push_token": expo_push_token, **values})
-	doc.insert(ignore_permissions=True)
+	doc.insert()
 	return {"name": doc.name}
 
 
@@ -107,7 +122,7 @@ def unregister_device(expo_push_token: str):
 		"name",
 	)
 	if name:
-		frappe.delete_doc("Sales Mobile Device", name, ignore_permissions=True)
+		frappe.delete_doc("Sales Mobile Device", name)
 	return {"ok": True}
 
 

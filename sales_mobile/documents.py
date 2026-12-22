@@ -62,7 +62,9 @@ def filter_row(df) -> dict:
 def list_filters(doctype: str) -> list[dict]:
 	"""Fields for a list filter sheet. Standard filters first, otherwise a short fallback."""
 	meta = frappe.get_meta(doctype)
-	fields = [df for df in meta.fields if df.in_standard_filter and df.fieldtype in _FILTER_TYPES and not df.hidden]
+	fields = [
+		df for df in meta.fields if df.in_standard_filter and df.fieldtype in _FILTER_TYPES and not df.hidden
+	]
 	if not fields:
 		by_name = {df.fieldname: df for df in meta.fields}
 		fields = [
